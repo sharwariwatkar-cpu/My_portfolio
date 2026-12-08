@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio styled as a cinematic streaming series." />
+  <title>Loading Series...</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Impact,sans-serif' font-size='44' fill='%23e50914'%3ES%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Bebas Neue, Inter, Playfair Display, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/intro.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="is-intro-active">
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <!-- Custom Cursor (desktop non-touch only) -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true">
+    <span class="cursor-play-icon" aria-hidden="true">▶</span>
+  </div>
+
+  <!-- SCREEN 1: Cinematic Intro Splash -->
+  <section id="intro-splash" class="intro-splash" aria-label="Series Opening Intro" role="dialog" aria-modal="true">
+    <div class="splash-ambient-glow" aria-hidden="true"></div>
+    <div class="splash-vignette" aria-hidden="true"></div>
+
+    <div class="splash-top-controls">
+      <button type="button" id="sound-toggle-btn" class="splash-pill-btn" aria-pressed="false" title="Toggle synthesized intro chime">
+        <span class="sound-icon" aria-hidden="true">🔇</span>
+        <span class="sound-label">SOUND OFF</span>
+      </button>
+      <button type="button" id="skip-intro-btn" class="splash-pill-btn">
+        SKIP INTRO
+      </button>
+    </div>
+
+    <div class="splash-stage">
+      <div class="splash-text-stack">
+        <div class="splash-credit-wrap">
+          <p class="splash-credit" id="splash-credit"></p>
+          <span class="splash-loader-dot" aria-hidden="true"></span>
+        </div>
+
+        <div class="splash-title-group">
+          <h1 class="splash-main-title" id="splash-main-title" aria-label="Series Title"></h1>
+          <p class="splash-series-sub" id="splash-series-sub">THE SERIES</p>
+        </div>
+
+        <div class="splash-bottom-cta">
+          <p class="splash-tagline" id="splash-tagline"></p>
+          <button type="button" id="splash-play-btn" class="btn-white-pill splash-play-btn">
+            <span aria-hidden="true">▶</span> PLAY
+          </button>
+        </div>
+      </div>
+
+      <div class="splash-portrait-layer" aria-hidden="true">
+        <div class="splash-portrait-glow"></div>
+        <img id="splash-portrait-img" src="assets/me.png" alt="" class="splash-portrait-img" />
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: Who's Watching? Profile Picker -->
+  <section id="profile-picker" class="profile-picker hidden" aria-label="Who's watching profile selector" role="dialog" aria-modal="true">
+    <div class="picker-ambient-glow" aria-hidden="true"></div>
+    <div class="picker-container">
+      <h2 class="picker-heading">Who's watching?</h2>
+
+      <div class="profile-grid" id="profile-grid" role="list">
+        <!-- Rendered dynamically from data.js -->
+      </div>
+
+      <p class="picker-footnote" id="picker-footnote"></p>
+
+      <div class="picker-continue-wrap">
+        <button type="button" id="picker-quick-play" class="picker-play-circle" aria-label="Continue with Main profile">
+          <span aria-hidden="true">▶</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN APPLICATION SHELL -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Top Scroll Progress Bar -->
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar" id="global-scroll-progress"></div>
+    </div>
+
+    <!-- Fixed Navbar -->
+    <header class="site-navbar" id="site-navbar">
+      <div class="navbar-inner">
+        <a href="#home" class="brand-wordmark" aria-label="Back to Home">
+          <span class="brand-s" id="nav-brand-letter">S</span>
+          <span class="brand-series" id="nav-brand-label">SERIES</span>
+        </a>
+
+        <nav class="navbar-links" id="navbar-links" aria-label="Primary sections">
+          <!-- Ordered dynamically by chosen profile -->
+        </nav>
+
+        <div class="navbar-actions">
+          <a href="#contact" class="btn-nav-outline" id="nav-cta-btn">LET'S BUILD</a>
+          <button type="button" class="profile-avatar-btn" id="profile-avatar-btn" aria-label="Switch viewer profile" title="Switch viewer profile">
+            <span class="avatar-inner" id="navbar-avatar-inner"></span>
+          </button>
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+        <nav class="mobile-drawer-nav" id="mobile-drawer-nav" aria-label="Mobile navigation"></nav>
+        <a href="#contact" class="btn-nav-outline mobile-drawer-cta" id="mobile-cta-btn">LET'S BUILD</a>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <!-- HOME SECTION (Always first) -->
+      <section id="home" class="hero-section" data-section-id="home" aria-label="Hero showcase">
+        <div class="hero-bg-vignette" aria-hidden="true"></div>
+        <div class="hero-container">
+          <div class="hero-left">
+            <div class="hero-series-badge">
+              <span class="badge-s" id="hero-brand-letter">S</span>
+              <span class="badge-text" id="hero-brand-label">SERIES</span>
+            </div>
+
+            <h1 class="hero-name" id="hero-name"></h1>
+            <p class="hero-series-sub" id="hero-series-sub">THE SERIES</p>
+
+            <div class="hero-meta-row" id="hero-meta-row">
+              <!-- Populated from data.js -->
+            </div>
+
+            <p class="hero-role-line" id="hero-role-line"></p>
+            <p class="hero-description" id="hero-description"></p>
+
+            <div class="hero-actions">
+              <button type="button" id="hero-play-intro" class="btn-white-pill">
+                <span aria-hidden="true">▶</span> Play Intro
+              </button>
+              <a id="hero-resume-link" href="assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-glass-pill">
+                <span aria-hidden="true">⬇</span> View Resume
+              </a>
+              <button type="button" id="hero-info-btn" class="btn-icon-circle" aria-label="More info about this series" title="Series Info">
+                ⓘ
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="hero-portrait-stage" id="hero-portrait-stage">
+              <div class="hero-red-glow" aria-hidden="true"></div>
+              <img id="hero-portrait-img" src="assets/me.png" alt="Portrait" class="hero-portrait-img" />
+              <div class="hero-portrait-fade" aria-hidden="true"></div>
+              <div class="hero-chips-layer" id="hero-chips-layer">
+                <!-- 2 floating glass chips from data.js -->
+              </div>
+            </div>
+            <p class="hero-progress-hint">Progress shows what you've watched so far</p>
+          </div>
+        </div>
+
+        <!-- Continue Exploring Carousel -->
+        <div class="continue-exploring" aria-label="Continue Exploring Episodes">
+          <div class="carousel-header">
+            <h2 class="carousel-heading">Continue Exploring</h2>
+          </div>
+
+          <div class="carousel-viewport-wrap">
+            <button type="button" class="carousel-arrow carousel-arrow-left" id="carousel-prev" aria-label="Scroll episodes left">
+              ‹
+            </button>
+            <div class="carousel-track" id="continue-carousel-track" role="list" tabindex="0" aria-label="Section episode cards">
+              <!-- 7 episode cards rendered from data.js -->
+            </div>
+            <button type="button" class="carousel-arrow carousel-arrow-right" id="carousel-next" aria-label="Scroll episodes right">
+              ›
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- DYNAMICALLY ORDERED SECTIONS CONTAINER -->
+      <div id="dynamic-sections-root">
+        <!-- Section: Resume (THE FULL STORY) -->
+        <section id="resume" class="portfolio-section reveal-section" data-section-id="resume" aria-labelledby="heading-resume"></section>
+
+        <!-- Section: Moments (TOP MOMENTS & Certifications) -->
+        <section id="moments" class="portfolio-section reveal-section" data-section-id="moments" aria-labelledby="heading-moments"></section>
+
+        <!-- Section: Skills (MY SKILL UNIVERSE) -->
+        <section id="skills" class="portfolio-section reveal-section" data-section-id="skills" aria-labelledby="heading-skills"></section>
+
+        <!-- Section: Originals (PROJECTS) -->
+        <section id="originals" class="portfolio-section reveal-section" data-section-id="originals" aria-labelledby="heading-originals"></section>
+
+        <!-- Section: About (ABOUT ME) -->
+        <section id="about" class="portfolio-section reveal-section" data-section-id="about" aria-labelledby="heading-about"></section>
+
+        <!-- Section: Journey (MY JOURNEY) -->
+        <section id="journey" class="portfolio-section reveal-section" data-section-id="journey" aria-labelledby="heading-journey"></section>
+
+        <!-- Section: Top Picks -->
+        <section id="top-picks" class="portfolio-section reveal-section" data-section-id="top-picks" aria-labelledby="heading-top-picks"></section>
+      </div>
+
+      <!-- Outro Section (Always at end) -->
+      <section id="contact" class="outro-section reveal-section" data-section-id="contact" aria-labelledby="heading-outro"></section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" id="site-footer"></footer>
+  </div>
+
+  <!-- Full-Screen Netflix Title-Detail Modal -->
+  <div id="project-modal" class="project-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-dialog" id="modal-dialog" tabindex="-1">
+      <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close modal">✕</button>
+      <div class="modal-content" id="modal-content">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom-center Glass Toast -->
+  <div id="profile-toast" class="profile-toast" role="status" aria-live="polite" aria-hidden="true"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/cursor.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/sections.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

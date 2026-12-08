@@ -1,0 +1,257 @@
+/* =========================================================
+   RESPONSIVE.CSS — Tablet (<= 1080px) & Mobile (<= 768px)
+   ========================================================= */
+
+@media (max-width: 1120px) {
+  .portfolio-section {
+    padding: 76px 28px;
+  }
+
+  .navbar-inner,
+  .hero-container,
+  .continue-exploring,
+  .site-footer {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    text-align: left;
+  }
+
+  .hero-portrait-stage {
+    height: 380px;
+  }
+
+  .hero-progress-hint {
+    align-self: center;
+  }
+
+  .resume-layout,
+  .skills-universe-layout,
+  .originals-layout,
+  .about-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .resume-sidebar {
+    position: static;
+  }
+
+  .awards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .certs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .season-episodes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .top-picks-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --nav-height: 64px;
+  }
+
+  .portfolio-section {
+    padding: 64px 18px;
+  }
+
+  .navbar-inner,
+  .hero-container,
+  .continue-exploring,
+  .outro-section,
+  .site-footer {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  /* Navbar collapses to hamburger drawer */
+  .navbar-links,
+  #nav-cta-btn {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  /* Splash */
+  .splash-top-controls {
+    top: 16px;
+    right: 16px;
+  }
+
+  .splash-pill-btn {
+    padding: 7px 12px;
+    font-size: 10px;
+  }
+
+  .splash-tagline {
+    letter-spacing: 0.2em;
+    font-size: 10px;
+  }
+
+  /* Who's watching 2x2 grid */
+  .profile-picker {
+    align-items: flex-start;
+    padding: 36px 18px;
+  }
+
+  .picker-heading {
+    margin-bottom: 26px;
+  }
+
+  .profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  /* Hero */
+  .hero-section {
+    padding-top: calc(var(--nav-height) + 18px);
+  }
+
+  .hero-portrait-stage {
+    height: 360px;
+  }
+
+  .hero-float-chip {
+    padding: 8px 11px;
+  }
+
+  .hero-float-chip--top {
+    top: 12%;
+    right: 4px;
+  }
+
+  .hero-float-chip--bottom {
+    bottom: 18%;
+    left: 4px;
+  }
+
+  /* Carousel */
+  .carousel-arrow {
+    display: none;
+  }
+
+  .episode-card {
+    flex: 0 0 218px;
+  }
+
+  /* Resume */
+  .resume-paper {
+    padding: 20px 18px;
+  }
+
+  .resume-paper-contacts {
+    align-items: flex-start;
+  }
+
+  .resume-paper-cols {
+    grid-template-columns: 1fr;
+  }
+
+  /* Awards & Certs */
+  .awards-grid,
+  .certs-grid,
+  .season-episodes-grid,
+  .top-picks-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .award-card {
+    min-height: auto;
+  }
+
+  /* Skills */
+  .genres-list {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+  }
+
+  .genres-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .genre-tab {
+    flex: 0 0 auto;
+    min-width: 170px;
+  }
+
+  .skills-stage {
+    padding: 18px;
+    min-height: auto;
+  }
+
+  .skills-hint {
+    text-align: left;
+  }
+
+  .skills-tiles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Originals */
+  .poster-card {
+    flex: 0 0 282px;
+    min-height: 420px;
+  }
+
+  /* About */
+  .about-portrait-card {
+    min-height: 340px;
+  }
+
+  .about-details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Top picks */
+  .top-pick-item {
+    padding-left: 44px;
+  }
+
+  .top-pick-rank {
+    font-size: 9.5rem;
+  }
+
+  /* Modal */
+  .project-modal {
+    padding: 12px;
+  }
+
+  .modal-banner {
+    padding: 46px 20px 24px;
+  }
+
+  .modal-body {
+    padding: 20px;
+  }
+
+  /* Outro & Footer */
+  .outro-section {
+    min-height: 76vh;
+    padding: 80px 18px 60px;
+  }
+
+  .outro-title {
+    font-size: clamp(2.1rem, 9.2vw, 2.75rem);
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
